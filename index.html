@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>교수·학습 및 평가 운영 계획 도움 자료</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#13294b; --navy-2:#1d3a66; --ink:#1a2233; --sub:#5d6778; --mute:#8a93a3;
+    --line:#e2e6ec; --bg:#f4f6f9; --card:#fff; --hover:#f3f6fb; --accent:#1f4fa3;
+    --pdf:#b4362c; --hwp:#16707f; --show:#a45d16; --link:#4a43a0; --etc:#5b6473;
+    --danger:#b4362c; --ok:#1f7a4d;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16.5px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .inner{max-width:920px;margin:0 auto;padding:0 28px}
+
+  /* ── 헤더 ── */
+  .top{background:var(--navy);color:#fff}
+  .bar{display:flex;justify-content:space-between;align-items:center;height:52px;
+    border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+  .bar .school{font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .bar .school::before{content:"";width:8px;height:8px;background:#7fa7e8;border-radius:2px}
+  .bar .upd{color:rgba(255,255,255,.65)}
+  .hero{padding:40px 0 44px}
+  .hero .eyebrow{font-size:13px;letter-spacing:.14em;color:#9fb9e6;font-weight:600;margin:0 0 10px}
+  .hero h1{font-size:30px;line-height:1.38;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
+  .hero p{margin:0;color:rgba(255,255,255,.78);max-width:640px}
+
+  /* ── 검색·목차 ── */
+  .tools{position:sticky;top:0;z-index:5;background:rgba(244,246,249,.94);backdrop-filter:saturate(1.4) blur(8px);
+    -webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  .tools .inner{display:flex;gap:16px;align-items:center;padding-top:12px;padding-bottom:12px}
+  .search{flex:0 0 280px;position:relative}
+  .search input{width:100%;font:inherit;font-size:16px;padding:9px 14px 9px 38px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;outline:none;color:var(--ink)}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,79,163,.12)}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+  nav{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;font-size:14px;text-decoration:none;color:var(--sub);padding:7px 11px;border-radius:6px}
+  nav a:hover{background:#fff;color:var(--navy)}
+  nav a b{color:var(--mute);font-weight:600;margin-right:5px;font-variant-numeric:tabular-nums}
+
+  /* ── 섹션 ── */
+  main{padding:8px 0 48px}
+  section{margin-top:36px;scroll-margin-top:80px}
+  .sh{display:flex;align-items:baseline;gap:14px;padding:0 2px 12px;border-bottom:2px solid var(--navy)}
+  .sh .no{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .sh h2{flex:1;font-size:19px;margin:0;letter-spacing:-.01em}
+  .sh .count{font-size:13.5px;color:var(--mute);white-space:nowrap}
+  ul.items{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+  ul.items li+li{border-top:1px solid var(--line)}
+  a.row{display:flex;align-items:center;gap:16px;padding:15px 20px;min-height:58px;text-decoration:none}
+  a.row:hover{background:var(--hover)}
+  a.row:hover .t-main{color:var(--accent)}
+  .badge{flex:0 0 50px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    border:1.5px solid currentColor;border-radius:5px;padding:2px 0;background:#fff}
+  .t{flex:1;min-width:0}
+  .t-main{transition:color .12s}
+  .t .note{display:block;font-size:14px;color:var(--sub);margin-top:3px}
+  .new{font-size:10.5px;font-weight:700;color:#fff;background:var(--danger);border-radius:3px;padding:1px 5px;margin-left:7px;vertical-align:2px;letter-spacing:.04em}
+  .act{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--sub);font-weight:500}
+  a.row:hover .act{color:var(--accent)}
+  .empty{padding:48px 0;text-align:center;color:var(--sub);display:none}
+
+  footer{border-top:1px solid var(--line);background:#fff}
+  footer .inner{display:flex;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:28px;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+  footer button.link{background:none;border:0;font:inherit;color:var(--mute);cursor:pointer;padding:0;text-decoration:underline}
+
+  /* ── 관리자 모드 ── */
+  .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:7px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .btn:hover{border-color:var(--navy)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-2)}
+  .btn.primary:disabled{opacity:.5;cursor:default}
+  .btn.sm{font-size:13px;padding:5px 10px;font-weight:500}
+  .btn.icon{padding:5px 9px}
+  .btn.danger{color:var(--danger)}
+  .btn.danger:hover{border-color:var(--danger)}
+  .in{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink);outline:none}
+  .in:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,79,163,.12)}
+  .in.big{font-size:17px;font-weight:600}
+  .hero .in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+  .hero .in::placeholder{color:rgba(255,255,255,.5)}
+  .hero .in.h1{font-size:24px;font-weight:700;line-height:1.35}
+  .hero label.f{display:block;font-size:12px;color:#9fb9e6;margin:14px 0 4px;letter-spacing:.04em}
+  .hero label.f:first-child{margin-top:0}
+  label.f{display:block;font-size:12px;color:var(--mute);margin:0 0 4px}
+  textarea.in{resize:vertical}
+  .adm-badge{background:#f5c542;color:#3a2a00;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+  .ash{display:grid;grid-template-columns:auto 1fr 200px auto;gap:10px;align-items:end;padding:14px 16px;background:#fff;
+    border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:10px 10px 0 0}
+  .ash .no{font-weight:700;color:var(--accent);padding-bottom:9px}
+  .ctl{display:flex;gap:4px}
+  .ai{padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;align-items:start}
+  .ai .badge{margin-top:8px;width:50px}
+  .ai .fields{display:grid;gap:8px}
+  .ai .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--sub)}
+  .ai .fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+  .ai .fname.pending{color:var(--ok);font-weight:600}
+  .ai .ctl{flex-direction:column}
+  .addbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#fafbfc;border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 10px 10px}
+  .addsec{margin-top:28px;text-align:center}
+  .savebar{position:sticky;bottom:0;z-index:10;background:var(--navy);color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+  .savebar .inner{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .savebar .msg{flex:1;font-size:14px;color:rgba(255,255,255,.85)}
+  .savebar .btn{border-color:rgba(255,255,255,.3);background:transparent;color:#fff}
+  .savebar .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+
+  .modal{position:fixed;inset:0;background:rgba(10,20,40,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal.on{display:flex}
+  .dlg{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .dlg h3{margin:0 0 6px;font-size:19px}
+  .dlg p{margin:0 0 16px;color:var(--sub);font-size:14.5px}
+  .dlg .grp{margin-bottom:14px}
+  .dlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+  .dlg .err{color:var(--danger);font-size:14px;min-height:20px;margin-top:6px}
+  .dlg .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub)}
+
+  /* ── 태블릿 ── */
+  @media (max-width:900px){
+    .inner{padding:0 22px}
+    .search{flex-basis:220px}
+  }
+  /* ── 휴대폰 ── */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .inner{padding:0 16px}
+    .bar{height:46px;font-size:13px}
+    .hero{padding:26px 0 30px}
+    .hero .eyebrow{font-size:11.5px}
+    .hero h1{font-size:22px}
+    .hero p{font-size:15px}
+    .tools .inner{flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;padding-bottom:8px}
+    .search{flex:none}
+    nav{margin:0 -16px;padding:0 12px}
+    section{margin-top:28px}
+    .sh h2{font-size:17px}
+    a.row{padding:13px 14px;gap:12px}
+    .badge{flex-basis:44px;font-size:10.5px}
+    .act .txt{display:none}
+    .ash{grid-template-columns:auto 1fr}
+    .ash .shortf{grid-column:1 / -1}
+    .ash .ctl{grid-column:1 / -1;justify-content:flex-end}
+    .ai{grid-template-columns:1fr auto;padding:12px}
+    .ai .badge{display:none}
+    .ai .fname{max-width:200px}
+    .savebar .msg{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="inner">
+    <div class="bar"><span class="school" id="school"></span><span class="upd" id="upd"></span></div>
+    <div class="hero" id="hero"></div>
+  </div>
+</div>
+
+<div class="tools" id="tools">
+  <div class="inner">
+    <div class="search" id="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="자료 검색" aria-label="자료 검색">
+    </div>
+    <nav id="nav"></nav>
+  </div>
+</div>
+
+<main class="inner" id="list"></main>
+<p class="empty" id="empty">검색 결과가 없습니다.</p>
+
+<footer><div class="inner"><span id="contact"></span><span id="admin-entry"></span></div></footer>
+
+<div class="savebar" id="savebar" style="display:none">
+  <div class="inner">
+    <span class="adm-badge">관리자</span>
+    <span class="msg" id="savemsg">수정 후 ‘저장’을 누르면 사이트에 반영됩니다.</span>
+    <button class="btn" id="btn-logout">나가기</button>
+    <button class="btn primary" id="btn-save" disabled>저장</button>
+  </div>
+</div>
+
+<div class="modal" id="login">
+  <div class="dlg">
+    <h3>관리자 로그인</h3>
+    <p>GitHub에서 발급한 <b>접근 토큰</b>을 넣어 주세요. 발급 방법은 저장소의 안내문(README)에 있습니다.</p>
+    <div class="grp" id="repo-grp"><label class="f">저장소 (아이디/저장소이름)</label><input class="in" id="lg-repo" placeholder="예: yina9239/haechang-eval-resources" autocomplete="off"></div>
+    <div class="grp"><label class="f">접근 토큰</label><input class="in" id="lg-token" type="password" placeholder="github_pat_..." autocomplete="off"></div>
+    <label class="chk"><input type="checkbox" id="lg-remember"> 이 기기에서 로그인 유지 (개인 기기에서만)</label>
+    <div class="err" id="lg-err"></div>
+    <div class="foot"><button class="btn" id="lg-cancel">취소</button><button class="btn primary" id="lg-ok">로그인</button></div>
+  </div>
+</div>
+
+<script>
+/* 저장소를 직접 지정하려면 아래에 "아이디/저장소이름"을 적으세요. 비워 두면 사이트 주소에서 자동으로 알아냅니다. */
+const CONFIG = { repo: "" };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const TYPES = { pdf:['PDF','--pdf'], hwp:['HWP','--hwp'], hwpx:['HWPX','--hwp'], hwt:['HWT','--hwp'], show:['SHOW','--show'],
+  ppt:['PPT','--show'], pptx:['PPT','--show'], doc:['DOC','--etc'], docx:['DOC','--etc'],
+  xls:['XLS','--hwp'], xlsx:['XLS','--hwp'], cell:['CELL','--hwp'], zip:['ZIP','--etc'] };
+const baseName = p => (p || '').split('/').pop();
+const extOf = f => { const b = baseName(f); return b.includes('.') ? b.split('.').pop().toLowerCase() : ''; };
+const stripExt = n => n.replace(/\.[^.]+$/, '');
+const badgeOf = it => it.link !== undefined ? ['링크','--link'] : (TYPES[extOf(it._file ? it._file.name : it.file)] || [(extOf(it.file) || '파일').toUpperCase().slice(0,4), '--etc']);
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+const ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>';
+const ICON_EXT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6m0-6L10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>';
+
+let DATA = null, admin = false, dirty = false;
+let token = '', repo = '', branch = 'main', dataSha = null, originalFiles = new Set();
+
+/* ───────────── 저장소 정보 ───────────── */
+function detectRepo(){
+  if (CONFIG.repo) return CONFIG.repo;
+  const h = location.hostname;
+  if (h.endsWith('.github.io')){
+    const owner = h.split('.')[0];
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    return owner + '/' + (seg && !seg.includes('.') ? seg : h);
+  }
+  return '';
+}
+const store = {
+  get(k){ try{ return sessionStorage.getItem(k) || localStorage.getItem(k) || ''; }catch(e){ return ''; } },
+  kept(k){ try{ return !!localStorage.getItem(k); }catch(e){ return false; } },
+  set(k,v,keep){ try{ (keep?localStorage:sessionStorage).setItem(k,v); }catch(e){} },
+  clear(k){ try{ sessionStorage.removeItem(k); localStorage.removeItem(k); }catch(e){} }
+};
+
+/* ───────────── GitHub API ───────────── */
+async function gh(path, opts = {}){
+  const r = await fetch('https://api.github.com' + path, { ...opts, headers: {
+    'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+    ...(opts.body ? {'Content-Type':'application/json'} : {}) }});
+  if (!r.ok){ const e = new Error(r.status + ' ' + (await r.text()).slice(0,200)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const utf8ToB64 = s => { const b = new TextEncoder().encode(s); let bin=''; for (let i=0;i<b.length;i+=0x8000) bin += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(bin); };
+const b64ToUtf8 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')), c => c.charCodeAt(0)));
+const fileToB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+async function shaOf(path){
+  try { return (await gh(`/repos/${repo}/contents/${encPath(path)}?ref=${encodeURIComponent(branch)}`)).sha; }
+  catch (e) { if (e.status === 404) return null; throw e; }
+}
+
+/* ───────────── 데이터 ───────────── */
+async function loadPublic(){
+  const r = await fetch('data.json?t=' + Date.now());
+  if (!r.ok) throw new Error('자료 목록(data.json)을 불러오지 못했습니다.');
+  return r.json();
+}
+async function loadFromRepo(){
+  const r = await gh(`/repos/${repo}/contents/data.json?ref=${encodeURIComponent(branch)}`);
+  dataSha = r.sha;
+  return JSON.parse(b64ToUtf8(r.content));
+}
+const allItems = () => DATA.sections.flatMap(s => s.items);
+const filesIn = d => new Set(d.sections.flatMap(s => s.items.filter(i => i.file).map(i => i.file)));
+const clean = d => JSON.stringify(d, (k, v) => k.startsWith('_') ? undefined : v, 2) + '\n';
+
+/* ───────────── 보기 화면 ───────────── */
+function renderHeader(){
+  const S = DATA.site;
+  document.title = S.title;
+  $('school').textContent = S.school;
+  $('upd').textContent = S.updated ? '최종 수정 ' + S.updated : '';
+  $('contact').textContent = S.contact ? '문의 · ' + S.contact : S.school;
+  if (admin){
+    $('hero').innerHTML = `
+      <label class="f">학교 이름</label><input class="in" data-b="site.school" value="${esc(S.school)}">
+      <label class="f">사이트 제목</label><textarea class="in h1" rows="2" data-b="site.title">${esc(S.title)}</textarea>
+      <label class="f">소개 문구</label><textarea class="in" rows="2" data-b="site.intro">${esc(S.intro)}</textarea>
+      <label class="f">문의처 (맨 아래에 표시, 비워도 됨)</label><input class="in" data-b="site.contact" value="${esc(S.contact)}" placeholder="예: 교무부 OOO 선생님 (내선 123)">`;
+  } else {
+    $('hero').innerHTML = `<p class="eyebrow">TEACHING &amp; ASSESSMENT RESOURCES</p><h1>${esc(S.title)}</h1>${S.intro ? `<p>${esc(S.intro)}</p>` : ''}`;
+  }
+}
+
+function itemView(it){
+  const b = badgeOf(it);
+  const href = it.link ? it.link : encPath(it.file);
+  const attrs = it.link ? 'target="_blank" rel="noopener"' : `download="${esc(baseName(it.file))}"`;
+  return `<li data-s="${esc((it.title + ' ' + (it.note||'')).toLowerCase())}">
+    <a class="row" href="${esc(href)}" ${attrs}>
+      <span class="badge" style="color:var(${b[1]})">${b[0]}</span>
+      <span class="t"><span class="t-main">${esc(it.title)}</span>${it.isNew ? '<span class="new">NEW</span>' : ''}
+        ${it.note ? `<span class="note">${esc(it.note)}</span>` : ''}</span>
+      <span class="act"><span class="txt">${it.link ? '사이트 열기' : '내려받기'}</span>${it.link ? ICON_EXT : ICON_DL}</span>
+    </a></li>`;
+}
+
+function render(){
+  renderHeader();
+  const secs = DATA.sections;
+  $('nav').innerHTML = secs.map((s,i) => `<a href="#s${i}"><b>${pad(i+1)}</b>${esc(s.short || s.title)}</a>`).join('');
+  $('list').innerHTML = admin ? renderAdmin() : secs.map((s,i) => `<section id="s${i}">
+      <div class="sh"><span class="no">${pad(i+1)}</span><h2>${esc(s.title)}</h2><span class="count">${s.items.length}건</span></div>
+      <ul class="items">${s.items.map(itemView).join('')}</ul></section>`).join('');
+  $('searchbox').style.display = admin ? 'none' : '';
+  $('admin-entry').innerHTML = admin ? '' : '<button class="link" id="btn-admin">관리자</button>';
+  if (!admin) $('btn-admin').onclick = openLogin;
+  $('savebar').style.display = admin ? '' : 'none';
+}
+
+/* ───────────── 관리자 화면 ───────────── */
+function renderAdmin(){
+  return DATA.sections.map((s,i) => `<section id="s${i}">
+    <div class="ash">
+      <span class="no">${pad(i+1)}</span>
+      <div><label class="f">섹션 제목</label><input class="in big" data-b="sections.${i}.title" value="${esc(s.title)}"></div>
+      <div class="shortf"><label class="f">짧은 이름 (위쪽 목차)</label><input class="in" data-b="sections.${i}.short" value="${esc(s.short||'')}"></div>
+      <div class="ctl">
+        <button class="btn sm icon" data-act="sec-up" data-i="${i}" title="섹션 위로">↑</button>
+        <button class="btn sm icon" data-act="sec-down" data-i="${i}" title="섹션 아래로">↓</button>
+        <button class="btn sm danger" data-act="sec-del" data-i="${i}">섹션 삭제</button>
+      </div>
+    </div>
+    <ul class="items" style="border-radius:0">${s.items.map((it,j) => itemAdmin(it,i,j)).join('')}</ul>
+    <div class="addbar">
+      <label class="btn sm">+ 파일 추가<input type="file" data-act="add-file" data-i="${i}" hidden multiple></label>
+      <button class="btn sm" data-act="add-link" data-i="${i}">+ 링크 추가</button>
+    </div>
+  </section>`).join('') + `<div class="addsec"><button class="btn" data-act="sec-add">+ 새 섹션 추가</button></div>`;
+}
+
+function itemAdmin(it,i,j){
+  const b = badgeOf(it), p = `sections.${i}.items.${j}`;
+  const src = it.link !== undefined
+    ? `<input class="in" data-b="${p}.link" value="${esc(it.link)}" placeholder="https://">`
+    : `<span class="fname ${it._file ? 'pending' : ''}" title="내려받을 때 이 이름으로 받아집니다">${it._file ? '새 파일: ' + esc(it._file.name) : '파일: ' + esc(baseName(it.file))}</span>
+       <label class="btn sm">파일 교체<input type="file" data-act="replace" data-i="${i}" data-j="${j}" hidden></label>`;
+  return `<li class="ai">
+    <span class="badge" style="color:var(${b[1]})">${b[0]}</span>
+    <div class="fields">
+      <input class="in" data-b="${p}.title" value="${esc(it.title)}" placeholder="자료 제목">
+      <input class="in" data-b="${p}.note" value="${esc(it.note||'')}" placeholder="설명 (선택)">
+      <div class="row2">${src}
+        <label style="display:flex;gap:5px;align-items:center"><input type="checkbox" data-b="${p}.isNew" ${it.isNew?'checked':''}> NEW 표시</label></div>
+    </div>
+    <div class="ctl">
+      <button class="btn sm icon" data-act="up" data-i="${i}" data-j="${j}" title="위로">↑</button>
+      <button class="btn sm icon" data-act="down" data-i="${i}" data-j="${j}" title="아래로">↓</button>
+      <button class="btn sm icon danger" data-act="del" data-i="${i}" data-j="${j}" title="삭제">✕</button>
+    </div>
+  </li>`;
+}
+
+function setPath(path, val){
+  const ks = path.split('.'); let o = DATA;
+  ks.slice(0,-1).forEach(k => o = o[k]);
+  const last = ks.at(-1);
+  if (val === '' && ['note','short','contact'].includes(last)) delete o[last];
+  else if (val === false && last === 'isNew') delete o[last];
+  else o[last] = val;
+}
+function markDirty(){ dirty = true; $('btn-save').disabled = false; $('savemsg').textContent = '저장하지 않은 변경 사항이 있습니다.'; }
+function swap(a, x, y){ if (y < 0 || y >= a.length) return; [a[x], a[y]] = [a[y], a[x]]; }
+
+document.addEventListener('input', e => {
+  const b = e.target.dataset && e.target.dataset.b; if (!admin || !b) return;
+  setPath(b, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+  markDirty();
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!admin || t.type !== 'file' || !t.files.length) return;
+  const i = +t.dataset.i, items = DATA.sections[i].items;
+  if (t.dataset.act === 'replace'){
+    const it = items[+t.dataset.j], f = t.files[0];
+    it._file = f; it.title = stripExt(f.name);           // 제목 = 올린 파일 이름
+  } else if (t.dataset.act === 'add-file'){
+    for (const f of t.files) items.push({ title: stripExt(f.name), file: '', _file: f });
+  }
+  markDirty(); render();
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!admin || !t || t.tagName === 'INPUT') return;
+  const i = +t.dataset.i, j = +t.dataset.j, S = DATA.sections;
+  switch (t.dataset.act){
+    case 'up': swap(S[i].items, j, j-1); break;
+    case 'down': swap(S[i].items, j, j+1); break;
+    case 'del': if (!confirm(`‘${S[i].items[j].title}’ 자료를 지울까요?`)) return; S[i].items.splice(j,1); break;
+    case 'add-link': S[i].items.push({ title: '새 링크', link: 'https://' }); break;
+    case 'sec-up': swap(S, i, i-1); break;
+    case 'sec-down': swap(S, i, i+1); break;
+    case 'sec-del': if (!confirm(`‘${S[i].title}’ 섹션과 그 안의 자료 ${S[i].items.length}건을 모두 지울까요?`)) return; S.splice(i,1); break;
+    case 'sec-add': S.push({ title: '새 섹션', items: [] }); break;
+    default: return;
+  }
+  markDirty(); render();
+});
+
+/* ───────────── 저장 ───────────── */
+/* 파일은 올린 이름 그대로 files/ 에 저장합니다.
+   다른 자료가 이미 같은 이름을 쓰고 있으면 files/날짜시각/원래이름 으로 저장해 이름은 그대로 유지합니다. */
+async function uploadPath(it, used){
+  const name = it._file.name.replace(/[\\/]/g, ' ');
+  const direct = 'files/' + name;
+  if (!used.has(direct) || it.file === direct) return direct;
+  const d = new Date();
+  return `files/${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}/${name}`;
+}
+async function save(){
+  const btn = $('btn-save'); btn.disabled = true;
+  const say = m => $('savemsg').textContent = m;
+  try {
+    const bad = allItems().find(it => it.link === undefined && !it.file && !it._file);
+    if (bad) throw new Error(`‘${bad.title}’에 파일이 없습니다.`);
+    const pending = allItems().filter(it => it._file);
+    const used = new Set(allItems().filter(it => it.file && !it._file).map(it => it.file));
+    let n = 0;
+    for (const it of pending){
+      n++; say(`파일 올리는 중 (${n}/${pending.length}) · ${it._file.name}`);
+      if (it._file.size > 50 * 1024 * 1024) throw new Error(`${it._file.name}: 50MB가 넘는 파일은 올릴 수 없습니다.`);
+      const path = await uploadPath(it, used);
+      const sha = await shaOf(path);   // 같은 이름 파일이 있으면 덮어쓰기
+      await gh(`/repos/${repo}/contents/${encPath(path)}`, { method: 'PUT', body: JSON.stringify({
+        message: `자료 업로드: ${it._file.name}`, content: await fileToB64(it._file), branch, ...(sha ? { sha } : {}) }) });
+      it.file = path; used.add(path); delete it._file;
+    }
+    say('목록 저장 중…');
+    const today = new Date(); DATA.site.updated = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+    const r = await gh(`/repos/${repo}/contents/data.json`, { method: 'PUT', body: JSON.stringify({
+      message: '자료 목록 수정', content: utf8ToB64(clean(DATA)), sha: dataSha, branch }) });
+    dataSha = r.content.sha;
+    const now = filesIn(DATA);
+    const gone = [...originalFiles].filter(f => !now.has(f) && f.startsWith('files/'));
+    for (const f of gone){
+      say('쓰지 않는 옛 파일 정리 중…');
+      try { const sha = await shaOf(f); if (sha) await gh(`/repos/${repo}/contents/${encPath(f)}`, { method: 'DELETE', body: JSON.stringify({ message: `옛 자료 삭제: ${baseName(f)}`, sha, branch }) }); }
+      catch (e) { console.warn(e); }
+    }
+    originalFiles = now; dirty = false;
+    say('저장했습니다. 1~2분 뒤 사이트에 반영됩니다.');
+    render();
+  } catch (e) {
+    btn.disabled = false;
+    if (e.status === 409) say('다른 분이 먼저 수정했습니다. 새로고침 후 다시 수정해 주세요.');
+    else if (e.status === 401 || e.status === 403) say('권한이 없습니다. 토큰을 확인해 주세요.');
+    else say('저장 실패: ' + e.message);
+  }
+}
+
+/* ───────────── 로그인 ───────────── */
+function openLogin(){
+  const auto = detectRepo();
+  $('repo-grp').style.display = auto ? 'none' : '';
+  $('lg-repo').value = auto || store.get('ghRepo');
+  $('lg-err').textContent = '';
+  $('login').classList.add('on'); $('lg-token').focus();
+}
+async function enterAdmin(tk, rp, keep){
+  token = tk; repo = rp;
+  const info = await gh(`/repos/${repo}`);
+  if (!info.permissions || !info.permissions.push) { const e = new Error('이 저장소를 수정할 권한이 없습니다.'); e.status = 403; throw e; }
+  branch = info.default_branch || 'main';
+  DATA = await loadFromRepo();
+  originalFiles = filesIn(DATA);
+  admin = true;
+  store.set('ghToken', tk, keep); store.set('ghRepo', rp, keep);
+  render();
+}
+$('lg-cancel').onclick = () => $('login').classList.remove('on');
+$('lg-ok').onclick = async () => {
+  const tk = $('lg-token').value.trim(), rp = $('lg-repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');
+  if (!tk || !/^[\w.-]+\/[\w.-]+$/.test(rp)) { $('lg-err').textContent = '저장소와 토큰을 확인해 주세요.'; return; }
+  $('lg-ok').disabled = true; $('lg-err').textContent = '확인 중…';
+  try { await enterAdmin(tk, rp, $('lg-remember').checked); $('login').classList.remove('on'); $('lg-token').value = ''; }
+  catch (e) { token = ''; $('lg-err').textContent = e.status === 401 ? '토큰이 올바르지 않습니다.' : e.status === 404 ? '저장소를 찾을 수 없거나 토큰에 권한이 없습니다.' : (e.message || '로그인 실패'); }
+  $('lg-ok').disabled = false;
+};
+$('lg-token').addEventListener('keydown', e => { if (e.key === 'Enter') $('lg-ok').click(); });
+$('btn-save').onclick = save;
+$('btn-logout').onclick = async () => {
+  if (dirty && !confirm('저장하지 않은 변경 사항이 사라집니다. 나갈까요?')) return;
+  store.clear('ghToken'); token = ''; admin = false; dirty = false;
+  DATA = await loadPublic().catch(() => DATA); render();
+};
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ───────────── 검색 ───────────── */
+$('q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(); let shown = 0;
+  document.querySelectorAll('#list section').forEach(sec => {
+    const head = sec.querySelector('h2').textContent.toLowerCase(); let n = 0;
+    sec.querySelectorAll('li').forEach(li => { const ok = !q || li.dataset.s.includes(q) || head.includes(q); li.style.display = ok ? '' : 'none'; if (ok) n++; });
+    sec.style.display = n ? '' : 'none'; shown += n;
+  });
+  $('empty').style.display = shown ? 'none' : 'block';
+});
+
+/* ───────────── 시작 ───────────── */
+(async () => {
+  try { DATA = await loadPublic(); }
+  catch (e) { $('list').innerHTML = `<p class="empty" style="display:block">${esc(e.message)}</p>`; return; }
+  render();
+  const tk = store.get('ghToken'), rp = detectRepo() || store.get('ghRepo');
+  if (tk && rp) enterAdmin(tk, rp, store.kept('ghToken')).catch(() => store.clear('ghToken'));
+  else if (location.hash === '#admin') openLogin();
+})();
+</script>
+</body>
+</html>
